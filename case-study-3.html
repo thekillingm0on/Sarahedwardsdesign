@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Project Three — Sarah Edwards</title>
+  <link rel="icon" href="favicon-accent.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0d;
+      --surface: #141414;
+      --surface-hover: #1a1a1a;
+      --border: rgba(232, 228, 220, 0.12);
+      --text: #e8e4dc;
+      --muted: #7f7870;
+      --title: #FFEDDF;
+      --accent: rgb(255, 49, 83);
+      --page: clamp(20px, 5vw, 72px);
+      --sans: 'Geist', system-ui, sans-serif;
+      --display: 'Geist Mono', ui-monospace, monospace;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    html.has-custom-cursor,
+    html.has-custom-cursor * {
+      cursor: none !important;
+    }
+
+    html.has-custom-cursor input,
+    html.has-custom-cursor textarea,
+    html.has-custom-cursor [contenteditable='true'] {
+      cursor: text !important;
+    }
+
+    .custom-cursor {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 10002;
+      pointer-events: none;
+      transform: translate3d(-9999px, -9999px, 0);
+      will-change: transform;
+    }
+
+    .custom-cursor__inner {
+      width: 37px;
+      height: 48px;
+      transform-origin: 8px 10px;
+      transition: transform 0.18s cubic-bezier(0.34, 1.45, 0.64, 1);
+    }
+
+    .custom-cursor__shape {
+      fill: #ffffff;
+      transition: fill 0.14s ease;
+    }
+
+    .custom-cursor.is-pressed .custom-cursor__inner {
+      transform: rotate(-14deg);
+    }
+
+    .custom-cursor.is-pressed .custom-cursor__shape {
+      fill: rgb(255, 49, 83);
+    }
+
+    @media (pointer: coarse), (hover: none) {
+      html.has-custom-cursor,
+      html.has-custom-cursor * {
+        cursor: auto !important;
+      }
+
+      .custom-cursor {
+        display: none !important;
+      }
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.55;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: clamp(18px, 3vw, 28px) var(--page);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease, background 0.3s ease, padding 0.3s ease;
+    }
+
+    nav.scrolled {
+      border-color: var(--border);
+      background: rgba(13, 13, 13, 0.82);
+      backdrop-filter: blur(18px);
+      padding-top: 16px;
+      padding-bottom: 16px;
+    }
+
+    .nav-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--display);
+      font-size: clamp(13px, 1.7vw, 18px);
+      letter-spacing: -0.03em;
+      color: var(--title);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-logo__mark-wrap {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      line-height: 0;
+    }
+
+    .nav-logo__mark {
+      width: clamp(22px, 3vw, 28px);
+      height: auto;
+      display: block;
+      flex-shrink: 0;
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+
+    @keyframes nav-logo-mark-spin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .nav-logo:not(:hover) .nav-logo__mark {
+      animation: none;
+    }
+
+    .nav-logo:hover .nav-logo__mark {
+      animation: nav-logo-mark-spin 1.45s cubic-bezier(0.42, 0, 0.58, 1) 1
+        forwards;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: clamp(16px, 4vw, 40px);
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .hero {
+      padding: clamp(128px, 17vw, 188px) var(--page) 100px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 8vw, 80px);
+      align-items: end;
+    }
+
+    .hero-title {
+      font-family: var(--display);
+      font-size: clamp(40px, 6.5vw, 88px);
+      line-height: 0.96;
+      letter-spacing: -0.06em;
+      color: var(--title);
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--title);
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 36px;
+      max-width: 420px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 32px;
+    }
+
+    .meta-label {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .meta-val {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .cover {
+      margin: 0 var(--page);
+      height: clamp(280px, 54vh, 520px);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .section {
+      padding: clamp(72px, 12vw, 100px) var(--page);
+    }
+
+    .section-title {
+      font-family: var(--display);
+      font-size: clamp(24px, 3vw, 40px);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      margin-bottom: 52px;
+      color: var(--title);
+    }
+
+    .section-title em {
+      font-style: normal;
+      color: var(--title);
+    }
+
+    .photos-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .photo {
+      border: 1px solid var(--border);
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: var(--surface);
+      transition: opacity 0.3s ease;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo:hover {
+      opacity: 0.8;
+    }
+
+    .project-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .pnav-btn {
+      padding: clamp(48px, 8vw, 64px) var(--page);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #0f0f0f;
+      transition: background 0.25s ease;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pnav-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    .pnav-btn.right {
+      align-items: flex-end;
+      text-align: right;
+      border-left: 1px solid var(--border);
+    }
+
+    .pnav-dir {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .pnav-name {
+      font-family: var(--display);
+      font-size: clamp(20px, 2.5vw, 32px);
+      color: var(--title);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+
+    .pnav-name em {
+      font-style: normal;
+      color: var(--title);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .fade {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    .fade.d1 { animation-delay: 0.05s; }
+    .fade.d2 { animation-delay: 0.18s; }
+    .fade.d3 { animation-delay: 0.3s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: clamp(120px, 22vw, 160px);
+        align-items: start;
+      }
+
+      .photos-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .project-nav {
+        grid-template-columns: 1fr;
+      }
+
+      .pnav-btn.right {
+        align-items: flex-start;
+        text-align: left;
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+    }
+
+    @media (max-width: 640px) {
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      nav.scrolled {
+        padding-top: 14px;
+        padding-bottom: 14px;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+      }
+
+      .hero {
+        padding-top: 150px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nav-logo:hover .nav-logo__mark {
+        animation: none;
+        transform: none;
+      }
+
+      .custom-cursor__inner {
+        transition: none;
+      }
+
+      .custom-cursor__shape {
+        transition: none;
+      }
+
+      .fade {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      .cs-track,
+      .cs-slide {
+        transition: none !important;
+      }
+    }
+
+    /* ── Image Carousel ───────────────────────────── */
+    .cs-final-work {
+      padding-bottom: 0;
+    }
+
+    .cs-carousel-shell {
+      width: 100%;
+      max-width: min(860px, 100%);
+      min-width: 0;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cs-carousel-wrap {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      min-width: 0;
+      outline: none;
+    }
+
+    .cs-track {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+
+    /* Widest asset: goodcopy-01.webp (10017×6597) */
+    .cs-slide {
+      flex: 0 0 auto;
+      aspect-ratio: 10017 / 6597;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: filter 0.55s ease, transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-origin: center center;
+    }
+
+    .cs-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .cs-slide.is-adj {
+      filter: grayscale(1);
+      transform: scale(0.88);
+    }
+
+    .cs-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(13, 13, 13, 0.65);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      padding: 0;
+      backdrop-filter: blur(10px);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .cs-arrow:hover:not(:disabled) {
+      background: rgba(26, 26, 26, 0.9);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cs-arrow:disabled {
+      opacity: 0.2;
+      pointer-events: none;
+    }
+
+    .cs-arrow--prev { left: 20px; }
+    .cs-arrow--next { right: 20px; }
+
+    .cs-dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 28px;
+      padding-bottom: clamp(72px, 12vw, 100px);
+    }
+
+    .cs-dot {
+      height: 6px;
+      width: 6px;
+      border-radius: 999px;
+      background: var(--muted);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    .cs-dot.is-active {
+      width: 24px;
+      background: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div id="customCursor" class="custom-cursor" aria-hidden="true">
+    <div class="custom-cursor__inner">
+      <svg width="37" height="48" viewBox="0 0 37 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="custom-cursor__shape" d="M30.396 28.904C30.611 28.649 31.046 28.366 31.431 28.116C31.673 27.959 31.905 27.807 32.09 27.664C32.341 27.469 32.63 27.263 32.935 27.046C34.18 26.159 35.727 25.056 36.216 23.637C37.799 20.257 33.105 17.202 30.58 15.559L30.221 15.325C28.584 14.252 26.971 13.101 25.41 11.989C23.925 10.93 22.389 9.835 20.833 8.807C19.522 7.94 18.242 6.98 17.005 6.052C15.195 4.696 13.324 3.293 11.309 2.142C8.783 0.701 6.771 0 5.157 0H5.153L4.999 0.0240002C4.831 0.0780002 4.506 0.0930012 4.161 0.109001C3.195 0.154001 1.873 0.215 1.072 1.195C-0.414002 3.014 -2.93553e-06 5.826 0.246997 7.507C0.454997 8.917 0.506996 10.289 0.560996 11.741C0.588996 12.486 0.617999 13.232 0.666999 13.984C0.809999 16.119 1.177 18.262 1.531 20.334C1.707 21.363 1.883 22.39 2.032 23.417L2.344 25.524C2.654 27.59 2.974 29.727 3.206 31.833L3.285 32.577C3.519 34.835 3.763 37.171 5.098 39.107C6.283 40.826 7.813 41.74 9.523 41.752C11.707 41.734 14.051 40.345 15.938 37.921C16.922 39.031 18.063 39.972 19.171 40.885C19.809 41.41 20.468 41.954 21.08 42.517C21.624 43.017 22.093 43.597 22.589 44.21C23.188 44.952 23.808 45.719 24.572 46.331C25.28 46.898 26.199 47.185 27.235 47.185C27.976 47.185 28.777 47.038 29.603 46.742C32.214 45.808 34.416 43.674 34.841 41.669C35.174 40.09 34.274 38.484 33.479 37.067C33.264 36.683 33.057 36.315 32.889 35.968C32.153 34.45 31.201 32.441 30.364 30.356C30.246 30.063 30.146 29.846 30.068 29.679C30.014 29.562 29.949 29.416 29.932 29.465C29.955 29.417 30.074 29.279 30.188 29.146L30.396 28.904ZM24.845 28.518C24.692 30.252 25.916 32.246 26.997 34.005C27.357 34.59 27.696 35.143 27.933 35.609C28.434 36.595 28.752 37.578 29.09 38.618C29.212 38.992 29.334 39.369 29.467 39.753L29.552 39.996C29.904 40.995 29.904 40.995 28.97 41.826L28.772 42.004C28.078 42.63 28.049 42.654 27.431 42.404C26.638 42.085 25.945 41.201 25.274 40.348C24.933 39.915 24.612 39.506 24.276 39.167C23.648 38.386 22.924 37.71 22.224 37.057C21.418 36.306 20.658 35.596 20.027 34.738L19.838 34.479C18.885 33.17 17.804 31.686 15.669 32.19C13.994 32.585 12.557 33.981 11.167 35.331C10.619 35.863 10.095 36.373 9.582 36.793C9.464 36.235 9.423 35.548 9.383 34.877C9.342 34.2 9.304 33.561 9.191 33.004C8.95 31.826 8.823 30.687 8.688 29.48L8.578 28.509C8.395 26.955 7.995 25.438 7.607 23.971C7.254 22.635 6.889 21.252 6.698 19.865L6.507 18.503C5.856 13.85 5.183 9.044 5.461 4.415C7.806 5.035 10.037 6.74 12.023 8.258C12.375 8.527 12.72 8.791 13.059 9.044C15.545 10.899 18.448 13.047 21.443 15.063C23.166 16.223 24.798 17.578 26.378 18.888C27.397 19.734 28.451 20.608 29.524 21.428C30.286 22.009 31.074 22.61 31.074 22.891C31.075 23.198 30.189 23.879 29.898 24.103C29.516 24.397 28.96 24.699 28.373 25.019C26.787 25.88 24.991 26.856 24.845 28.518Z" />
+      </svg>
+    </div>
+  </div>
+  <nav id="nav">
+    <a href="index.html" class="nav-logo" aria-label="Sarah Edwards — home">
+      <span class="nav-logo__mark-wrap" aria-hidden="true">
+        <img src="favicon-sarah.svg" alt="" class="nav-logo__mark" width="28" height="28" decoding="async">
+      </span>
+      <span class="nav-logo__text">sarahedwards.com</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#fun">Extras</a></li>
+      <li><a href="mailto:hello@yourname.com">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <h1 class="hero-title fade d1">My<br><em>Project</em><br>Three.</h1>
+    <div class="fade d2">
+      <p class="hero-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur sodales ligula in libero. Sed dignissim lacinia nunc. Curabitur tortor. Pellentesque nibh.</p>
+      <div class="hero-meta">
+        <div>
+          <p class="meta-label">Role</p>
+          <p class="meta-val">Web Designer · Frontend</p>
+        </div>
+        <div>
+          <p class="meta-label">Year</p>
+          <p class="meta-val">2025</p>
+        </div>
+        <div>
+          <p class="meta-label">Type</p>
+          <p class="meta-val">Web App</p>
+        </div>
+        <div>
+          <p class="meta-label">Tools</p>
+          <p class="meta-val">Figma · VS Code</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cover fade d3">
+    <img src="assets/fragments/goodcopy-01.webp" alt="Project cover" decoding="async">
+  </div>
+
+  <section class="section">
+    <h2 class="section-title reveal">Work Snapshots</h2>
+    <div class="photos-3 reveal">
+      <div class="photo"><img src="assets/fragments/goodcopy-02.webp" alt="Work snapshot 1" decoding="async"></div>
+      <div class="photo"><img src="assets/fragments/goodcopy-03.webp" alt="Work snapshot 2" decoding="async"></div>
+      <div class="photo"><img src="assets/fragments/goodcopy-04.webp" alt="Work snapshot 3" decoding="async"></div>
+    </div>
+  </section>
+
+  <section class="section cs-final-work" id="finalWorkCarousel" style="padding-top:0;">
+    <h2 class="section-title reveal" style="margin-bottom: 40px;">Final <em>Work</em></h2>
+    <div class="cs-carousel-shell">
+    <div class="cs-carousel-wrap" id="csCarousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Final work gallery">
+      <div class="cs-track" id="csTrack">
+        <div class="cs-slide">
+          <img src="assets/fragments/goodcopy-01.webp" alt="Final work — slide 1" decoding="async">
+        </div>
+        <div class="cs-slide">
+          <img src="assets/fragments/goodcopy-02.webp" alt="Final work — slide 2" decoding="async">
+        </div>
+        <div class="cs-slide">
+          <img src="assets/fragments/goodcopy-03.webp" alt="Final work — slide 3" decoding="async">
+        </div>
+        <div class="cs-slide">
+          <img src="assets/fragments/goodcopy-04.webp" alt="Final work — slide 4" decoding="async">
+        </div>
+        <div class="cs-slide">
+          <img src="assets/fragments/goodcopy-05.webp" alt="Final work — slide 5" decoding="async">
+        </div>
+        <div class="cs-slide">
+          <img src="assets/fragments/goodcopy-06.webp" alt="Final work — slide 6" decoding="async">
+        </div>
+        <div class="cs-slide">
+          <img src="assets/fragments/goodcopy-07.webp" alt="Final work — slide 7" decoding="async">
+        </div>
+        <div class="cs-slide">
+          <img src="assets/fragments/goodcopy-08.webp" alt="Final work — slide 8" decoding="async">
+        </div>
+        <div class="cs-slide">
+          <img src="assets/fragments/goodcopy-09.webp" alt="Final work — slide 9" decoding="async">
+        </div>
+        <div class="cs-slide">
+          <img src="assets/fragments/goodcopy-10.webp" alt="Final work — slide 10" decoding="async">
+        </div>
+        <div class="cs-slide">
+          <img src="assets/fragments/goodcopy-11.webp" alt="Final work — slide 11" decoding="async">
+        </div>
+        <div class="cs-slide">
+          <img src="assets/fragments/goodcopy-12.webp" alt="Final work — slide 12" decoding="async">
+        </div>
+        <div class="cs-slide">
+          <img src="assets/fragments/goodcopy-13.webp" alt="Final work — slide 13" decoding="async">
+        </div>
+        <div class="cs-slide">
+          <img src="assets/fragments/goodcopy-14.webp" alt="Final work — slide 14" decoding="async">
+        </div>
+        <div class="cs-slide">
+          <img src="assets/fragments/goodcopy-15.webp" alt="Final work — slide 15" decoding="async">
+        </div>
+      </div>
+      <button type="button" class="cs-arrow cs-arrow--prev" id="csPrev" aria-label="Previous slide">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button type="button" class="cs-arrow cs-arrow--next" id="csNext" aria-label="Next slide">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+    </div>
+    <div class="cs-dots">
+      <button type="button" class="cs-dot is-active" aria-label="Go to slide 1"></button>
+      <button type="button" class="cs-dot" aria-label="Go to slide 2"></button>
+      <button type="button" class="cs-dot" aria-label="Go to slide 3"></button>
+      <button type="button" class="cs-dot" aria-label="Go to slide 4"></button>
+      <button type="button" class="cs-dot" aria-label="Go to slide 5"></button>
+      <button type="button" class="cs-dot" aria-label="Go to slide 6"></button>
+      <button type="button" class="cs-dot" aria-label="Go to slide 7"></button>
+      <button type="button" class="cs-dot" aria-label="Go to slide 8"></button>
+      <button type="button" class="cs-dot" aria-label="Go to slide 9"></button>
+      <button type="button" class="cs-dot" aria-label="Go to slide 10"></button>
+      <button type="button" class="cs-dot" aria-label="Go to slide 11"></button>
+      <button type="button" class="cs-dot" aria-label="Go to slide 12"></button>
+      <button type="button" class="cs-dot" aria-label="Go to slide 13"></button>
+      <button type="button" class="cs-dot" aria-label="Go to slide 14"></button>
+      <button type="button" class="cs-dot" aria-label="Go to slide 15"></button>
+    </div>
+  </section>
+
+  <div class="project-nav">
+    <a href="case-study-2.html" class="pnav-btn">
+      <span class="pnav-dir">← Previous</span>
+      <span class="pnav-name">My <em>Project Two</em></span>
+    </a>
+    <a href="index.html#work" class="pnav-btn right">
+      <span class="pnav-dir">Next →</span>
+      <span class="pnav-name">All <em>Projects</em></span>
+    </a>
+  </div>
+
+  <script>
+    const nav = document.getElementById('nav');
+    function updateScrollState() {
+      const scrollTop = window.scrollY;
+      if (nav) nav.classList.toggle('scrolled', scrollTop > 40);
+    }
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    window.addEventListener('resize', updateScrollState);
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  </script>
+  <script>
+    (function initCustomCursor() {
+      const el = document.getElementById('customCursor');
+      if (!el) return;
+      const mq = window.matchMedia('(pointer: fine)');
+      if (!mq.matches) return;
+
+      document.documentElement.classList.add('has-custom-cursor');
+
+      let x = 0;
+      let y = 0;
+      let raf = null;
+      function flush() {
+        el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+        raf = null;
+      }
+      function onMove(e) {
+        x = e.clientX;
+        y = e.clientY;
+        if (raf == null) raf = requestAnimationFrame(flush);
+      }
+
+      document.addEventListener('pointermove', onMove, { passive: true });
+      document.addEventListener('pointerdown', () => el.classList.add('is-pressed'));
+      document.addEventListener('pointerup', () => el.classList.remove('is-pressed'));
+      document.addEventListener('pointercancel', () => el.classList.remove('is-pressed'));
+      window.addEventListener('blur', () => el.classList.remove('is-pressed'));
+
+      mq.addEventListener('change', () => {
+        document.documentElement.classList.toggle('has-custom-cursor', mq.matches);
+      });
+    })();
+  </script>
+  <script>
+    (function initCarousel() {
+      const wrap = document.getElementById('csCarousel');
+      const track = document.getElementById('csTrack');
+      const root = document.getElementById('finalWorkCarousel');
+      if (!wrap || !track || !root) return;
+
+      const slides = Array.prototype.slice.call(track.children);
+      const dots = Array.prototype.slice.call(root.querySelectorAll('.cs-dot'));
+      const prevBtn = document.getElementById('csPrev');
+      const nextBtn = document.getElementById('csNext');
+      if (!prevBtn || !nextBtn || slides.length === 0) return;
+
+      const TOTAL = slides.length;
+      const GAP = 16;
+      var current = 0;
+      var keysOk = false;
+      var layoutRetries = 0;
+
+      function computeSizes() {
+        var w = wrap.clientWidth;
+        if (w < 2) {
+          w = wrap.getBoundingClientRect().width;
+        }
+        if (w < 2 && root) {
+          w = root.getBoundingClientRect().width;
+        }
+        if (w < 2) return null;
+
+        var peek = Math.max(16, Math.round(w * 0.085));
+        if (peek > w * 0.42) peek = Math.floor(w * 0.12);
+        var slideW = w - peek * 2;
+        if (slideW < 40) {
+          peek = Math.max(8, Math.floor((w - 40) / 2));
+          slideW = w - peek * 2;
+        }
+        if (slideW < 28) return null;
+        return { peek: peek, slideW: slideW };
+      }
+
+      function apply(idx, animate) {
+        var sizes = computeSizes();
+        if (!sizes) {
+          if (layoutRetries < 24) {
+            layoutRetries++;
+            requestAnimationFrame(function () {
+              apply(idx, false);
+            });
+          }
+          return;
+        }
+        layoutRetries = 0;
+
+        current = Math.max(0, Math.min(idx, TOTAL - 1));
+        var peek = sizes.peek;
+        var slideW = sizes.slideW;
+
+        for (var i = 0; i < slides.length; i++) {
+          slides[i].style.width = slideW + 'px';
+        }
+
+        if (!animate) {
+          track.style.transition = 'none';
+          for (var j = 0; j < slides.length; j++) {
+            slides[j].style.transition = 'none';
+          }
+        }
+
+        var tx = peek - (slideW + GAP) * current;
+        track.style.transform = 'translate3d(' + tx + 'px,0,0)';
+
+        for (var k = 0; k < slides.length; k++) {
+          slides[k].classList.toggle('is-adj', k !== current);
+        }
+        for (var d = 0; d < dots.length; d++) {
+          dots[d].classList.toggle('is-active', d === current);
+        }
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === TOTAL - 1;
+
+        if (!animate) {
+          requestAnimationFrame(function () {
+            track.style.transition = '';
+            for (var j = 0; j < slides.length; j++) {
+              slides[j].style.transition = '';
+            }
+          });
+        }
+      }
+
+      function relayout() {
+        apply(current, false);
+      }
+
+      prevBtn.addEventListener('click', function () {
+        apply(current - 1, true);
+      });
+      nextBtn.addEventListener('click', function () {
+        apply(current + 1, true);
+      });
+      for (var di = 0; di < dots.length; di++) {
+        (function (index) {
+          dots[index].addEventListener('click', function () {
+            apply(index, true);
+          });
+        })(di);
+      }
+
+      wrap.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          apply(current - 1, true);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          apply(current + 1, true);
+        }
+      });
+
+      var ko = new IntersectionObserver(function (entries) {
+        keysOk = entries.some(function (en) {
+          return en.isIntersecting && en.intersectionRatio > 0.15;
+        });
+      }, { threshold: [0, 0.15, 0.35] });
+      ko.observe(root);
+
+      document.addEventListener('keydown', function (e) {
+        if (!keysOk || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+        e.preventDefault();
+        if (e.key === 'ArrowLeft') apply(current - 1, true);
+        else apply(current + 1, true);
+      });
+
+      if (typeof ResizeObserver !== 'undefined') {
+        var ro = new ResizeObserver(function () {
+          layoutRetries = 0;
+          relayout();
+        });
+        ro.observe(wrap);
+      } else {
+        window.addEventListener('resize', relayout, { passive: true });
+      }
+
+      if (typeof IntersectionObserver !== 'undefined') {
+        var shownIO = new IntersectionObserver(
+          function () {
+            layoutRetries = 0;
+            relayout();
+          },
+          { threshold: 0.01, rootMargin: '80px 0px' }
+        );
+        shownIO.observe(wrap);
+      }
+
+      window.addEventListener('load', relayout, { passive: true });
+
+      slides.forEach(function (slide) {
+        var img = slide.querySelector('img');
+        if (!img) return;
+        img.addEventListener('load', relayout, { passive: true });
+        img.addEventListener('error', relayout, { passive: true });
+      });
+
+      requestAnimationFrame(function () {
+        requestAnimationFrame(relayout);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sarah Edwards — Portfolio</title>
+  <link rel="icon" href="favicon-accent.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @font-face {
+      font-family: 'Lust';
+      src: url('fonts/Lust-Regular.woff') format('woff'),
+           url('fonts/Lust-Regular.ttf') format('truetype'),
+           url('fonts/Lust-Regular.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #0d0d0d;
+      --bg2: #131313;
+      --surface: rgba(26, 26, 26, 0.78);
+      --surface-strong: #1b1a18;
+      --border: rgba(232, 228, 220, 0.12);
+      --text: #e8e4dc;
+      --muted: #7f7870;
+      --title: #FFEDDF;
+      --accent: rgb(255, 49, 83);
+      --accent2: rgb(255, 49, 83);
+      --page: clamp(20px, 5vw, 72px);
+      --section: clamp(72px, 11vw, 140px);
+      --sans: 'Geist', system-ui, sans-serif;
+      --display: 'Geist Mono', ui-monospace, monospace;
+      --hero-name: 'Lust', var(--display), cursive;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    html.has-custom-cursor,
+    html.has-custom-cursor * {
+      cursor: none !important;
+    }
+
+    html.has-custom-cursor input,
+    html.has-custom-cursor textarea,
+    html.has-custom-cursor [contenteditable='true'] {
+      cursor: text !important;
+    }
+
+    .custom-cursor {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 10002;
+      pointer-events: none;
+      transform: translate3d(-9999px, -9999px, 0);
+      will-change: transform;
+    }
+
+    .custom-cursor__inner {
+      width: 37px;
+      height: 48px;
+      transform-origin: 8px 10px;
+      transition: transform 0.18s cubic-bezier(0.34, 1.45, 0.64, 1);
+    }
+
+    .custom-cursor__shape {
+      fill: #ffffff;
+      transition: fill 0.14s ease;
+    }
+
+    .custom-cursor.is-pressed .custom-cursor__inner {
+      transform: rotate(-14deg);
+    }
+
+    .custom-cursor.is-pressed .custom-cursor__shape {
+      fill: rgb(255, 49, 83);
+    }
+
+    @media (pointer: coarse), (hover: none) {
+      html.has-custom-cursor,
+      html.has-custom-cursor * {
+        cursor: auto !important;
+      }
+
+      .custom-cursor {
+        display: none !important;
+      }
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: clamp(18px, 3vw, 28px) var(--page);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease, background 0.3s ease, padding 0.3s ease;
+    }
+
+    nav.scrolled {
+      border-color: var(--border);
+      background: rgba(13, 13, 13, 0.82);
+      backdrop-filter: blur(18px);
+      padding-top: 16px;
+      padding-bottom: 16px;
+    }
+
+    .nav-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--display);
+      font-size: clamp(13px, 1.7vw, 18px);
+      letter-spacing: -0.03em;
+      color: var(--title);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-logo__mark-wrap {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      line-height: 0;
+    }
+
+    .nav-logo__mark {
+      width: clamp(22px, 3vw, 28px);
+      height: auto;
+      display: block;
+      flex-shrink: 0;
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+
+    @keyframes nav-logo-mark-spin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .nav-logo:not(:hover) .nav-logo__mark {
+      animation: none;
+    }
+
+    .nav-logo:hover .nav-logo__mark {
+      animation: nav-logo-mark-spin 1.45s cubic-bezier(0.42, 0, 0.58, 1) 1
+        forwards;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: clamp(16px, 4vw, 40px);
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a,
+    footer .hero-links a,
+    .hero .hero-links a,
+    .project-cta {
+      position: relative;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .nav-links a::after,
+    footer .hero-links a::after,
+    .hero .hero-links a::after,
+    .project-cta::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    footer .hero-links a:hover,
+    .hero .hero-links a:hover,
+    .project-cta:hover {
+      color: var(--accent);
+    }
+
+    .nav-links a:hover::after,
+    footer .hero-links a:hover::after,
+    .hero .hero-links a:hover::after,
+    .project-cta:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .hero {
+      --hero-stack-gap: clamp(20px, 3.5vw, 30px);
+      position: relative;
+      width: 100%;
+      margin: 0;
+      padding: clamp(72px, 10vw, 112px) 0 clamp(48px, 8vw, 88px);
+      box-sizing: border-box;
+      min-height: 100svh;
+      min-height: 100dvh;
+      overflow: hidden;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-canvas-wrap {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+      z-index: 0;
+      background: var(--bg);
+    }
+
+    .hero-canvas-wrap canvas {
+      display: block;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 500px);
+      grid-template-areas: 'intro photo';
+      row-gap: var(--hero-stack-gap);
+      column-gap: clamp(40px, 8vw, 96px);
+      align-items: center;
+      width: 100%;
+      max-width: min(1320px, 100%);
+      margin-inline: auto;
+      padding: 0 var(--page);
+      pointer-events: none;
+    }
+
+    .hero-inner a {
+      pointer-events: auto;
+    }
+
+    .hero-left {
+      grid-area: intro;
+      max-width: min(880px, 100%);
+    }
+
+    .hero-intro {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--hero-stack-gap);
+      width: 100%;
+    }
+
+    .hero-name {
+      font-family: var(--hero-name);
+      font-size: clamp(40px, 12vw, 80px);
+      line-height: 1;
+      letter-spacing: -0.2em;
+      margin: 0;
+      color: var(--accent);
+    }
+
+    .hero-name em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .hero-name__stage {
+      display: block;
+    }
+
+    .hero-name__row {
+      display: block;
+    }
+
+    /* Keep each glitch line on one line so glyphs don’t wrap mid-word while scrambling */
+    .hero-name__stage .hero-name__row,
+    .title-glitch__stage .hero-name__row {
+      white-space: nowrap;
+    }
+
+    .hero-name__row--accent {
+      color: var(--title);
+    }
+
+    .hero-name__glyph {
+      display: inline-block;
+      position: relative;
+      will-change: transform, filter;
+    }
+
+    .hero-name__glyph.is-scrambling {
+      animation: heroGlyphGlitch 0.12s steps(2, end) infinite;
+    }
+
+    @keyframes heroGlyphGlitch {
+      0% {
+        transform: translate(0, 0);
+        text-shadow:
+          0.03em 0 0 rgba(255, 49, 83, 0.45),
+          -0.03em 0 0 rgba(255, 49, 83, 0.35);
+      }
+      50% {
+        transform: translate(-1px, 1px);
+        text-shadow:
+          -0.04em 0 0 rgba(255, 49, 83, 0.38),
+          0.04em 0 0 rgba(255, 49, 83, 0.28);
+      }
+      100% {
+        transform: translate(1px, -1px);
+        text-shadow:
+          0.02em 0 0 rgba(255, 49, 83, 0.42),
+          -0.02em 0 0 rgba(255, 49, 83, 0.32);
+      }
+    }
+
+    .hero-name__glyph--settled {
+      animation: heroGlyphLand 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes heroGlyphLand {
+      0% {
+        opacity: 0.65;
+        filter: blur(2px);
+        transform: translateY(0.08em);
+      }
+      55% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(-0.02em);
+      }
+      100% {
+        opacity: 1;
+        filter: none;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-title {
+      max-width: none;
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: clamp(19px, 2.3vw, 30px);
+      font-weight: 400;
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 24px;
+      align-items: center;
+    }
+
+    .hero-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-links a svg,
+    .project-cta svg {
+      width: 15px;
+      height: 15px;
+      transition: transform 0.25s ease;
+    }
+
+    .hero-links a:hover svg,
+    .project-cta:hover svg {
+      transform: translateX(3px);
+    }
+
+    .divider {
+      width: 1px;
+      height: 16px;
+      background: var(--border);
+    }
+
+    .hero-right {
+      grid-area: photo;
+      align-self: center;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .photo-frame {
+      width: min(100%, 460px);
+      position: relative;
+      transform: translateY(var(--float-y, 0));
+      transition: transform 0.1s linear;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .section-header {
+      padding: var(--section) var(--page) clamp(36px, 6vw, 56px);
+    }
+
+    #work .section-header {
+      border-bottom: none;
+    }
+
+    #work .project-item:last-child {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-family: var(--display);
+      font-size: clamp(34px, 6vw, 72px);
+      line-height: 1;
+      letter-spacing: -0.06em;
+      color: var(--title);
+    }
+
+    .section-title em {
+      color: var(--title);
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    .title-glitch__stage {
+      display: block;
+    }
+
+    .section-title[data-title-glitch] .hero-name__row,
+    .section-title[data-title-glitch] .hero-name__row--accent {
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      letter-spacing: inherit;
+    }
+
+    .projects-stack {
+      padding: 0 var(--page) var(--section);
+    }
+
+    .project-item {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-inner {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr) minmax(240px, 420px);
+      gap: clamp(24px, 5vw, 48px);
+      align-items: start;
+      padding: clamp(36px, 6vw, 64px) 0;
+      transition: padding 0.4s ease;
+    }
+
+    .project-item:hover .project-inner {
+      padding-top: clamp(28px, 5vw, 48px);
+      padding-bottom: clamp(28px, 5vw, 48px);
+    }
+
+    .project-num {
+      align-self: start;
+      padding-top: 0;
+      line-height: 1;
+      color: var(--muted);
+      font-family: var(--display);
+      font-size: 12px;
+      font-style: normal;
+    }
+
+    .project-title-lg {
+      max-width: 760px;
+      margin-top: 0;
+      margin-bottom: 16px;
+      font-family: var(--display);
+      font-size: clamp(28px, 5vw, 58px);
+      line-height: 1;
+      letter-spacing: -0.06em;
+      color: var(--title);
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .project-item:hover .project-title-lg {
+      color: var(--title);
+      transform: translateX(6px);
+    }
+
+    .project-desc {
+      max-width: 520px;
+      color: var(--muted);
+      font-size: clamp(14px, 1.4vw, 16px);
+      line-height: 1.75;
+    }
+
+    .project-thumb {
+      position: relative;
+      align-self: start;
+      width: 100%;
+      height: clamp(220px, 28vw, 300px);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-strong);
+      opacity: 0.72;
+      transform: translateY(0) scale(0.99);
+      transition: transform 0.5s ease, opacity 0.5s ease, border-color 0.35s ease;
+    }
+
+    .thumb-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .project-item:hover .project-thumb,
+    .project-item.is-visible .project-thumb {
+      opacity: 1;
+      border-color: rgba(200, 184, 154, 0.35);
+      transform: translateY(0) scale(1);
+    }
+
+    .project-meta {
+      align-self: start;
+      min-width: 0;
+    }
+
+    .thumb-noise {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .project-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+      color: var(--accent);
+    }
+
+    .fun-section {
+      padding: 0 var(--page) var(--section);
+    }
+
+    .fun-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .fun-item {
+      min-height: clamp(210px, 24vw, 300px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: clamp(18px, 3vw, 28px);
+      background: rgba(13, 13, 13, 0.94);
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .fun-item:hover {
+      background: var(--surface-strong);
+      transform: translateY(-4px);
+    }
+
+    .fun-thumb {
+      flex: 1;
+      position: relative;
+      min-height: 120px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .fun-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .fun-item:hover .fun-thumb {
+      border-color: var(--accent2);
+      transform: scale(0.985);
+    }
+
+    .fun-title {
+      color: var(--title);
+      font-family: var(--display);
+      font-size: 13px;
+      letter-spacing: -0.02em;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: clamp(36px, 6vw, 60px) var(--page);
+      border-top: 1px solid var(--border);
+    }
+
+    footer .f-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: clamp(14px, 2.5vw, 22px);
+      max-width: min(100%, 520px);
+    }
+
+    footer .f-cta {
+      margin: 0;
+      color: var(--title);
+      font-family: var(--display);
+      font-size: clamp(18px, 3vw, 28px);
+      letter-spacing: -0.05em;
+    }
+
+    footer .f-footer-links {
+      padding-top: 2px;
+    }
+
+    footer .f-right {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+      transition-delay: var(--delay, 0s);
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .page-in {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .page-in:nth-child(2) { animation-delay: 0.1s; }
+    .page-in:nth-child(3) { animation-delay: 0.2s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: none; }
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.55;
+    }
+
+    @media (max-width: 960px) {
+      .hero-inner {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          'intro'
+          'photo';
+        row-gap: var(--hero-stack-gap);
+        column-gap: 0;
+        max-width: min(620px, 100%);
+        justify-items: center;
+        text-align: center;
+      }
+
+      .hero-intro {
+        align-items: center;
+      }
+
+      .hero .hero-links {
+        justify-content: center;
+      }
+
+      .hero-left {
+        max-width: 100%;
+        width: 100%;
+        text-align: center;
+      }
+
+      .hero-right {
+        justify-content: center;
+        width: 100%;
+      }
+
+      .photo-frame {
+        width: min(100%, min(520px, 92vw));
+      }
+
+      .project-inner {
+        grid-template-columns: 42px minmax(0, 1fr);
+      }
+
+      .project-thumb {
+        grid-column: 2;
+        height: clamp(220px, 44vw, 320px);
+        opacity: 1;
+        transform: none;
+      }
+
+      .fun-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      /* Soften p5 waveform at top (canvas sits under this gradient) */
+      .hero-canvas-wrap::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: min(52vh, 360px);
+        pointer-events: none;
+        z-index: 1;
+        background: linear-gradient(
+          to bottom,
+          rgba(13, 13, 13, 0.94) 0%,
+          rgba(13, 13, 13, 0.55) 32%,
+          rgba(13, 13, 13, 0.15) 62%,
+          transparent 100%
+        );
+      }
+
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      nav.scrolled {
+        padding-top: 14px;
+        padding-bottom: 14px;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .nav-links a,
+      footer .hero-links a,
+      .hero .hero-links a,
+      .project-cta {
+        font-size: 11px;
+      }
+
+      .hero {
+        padding-top: clamp(96px, 22vw, 140px);
+        padding-bottom: clamp(40px, 10vw, 72px);
+      }
+
+      .hero-inner {
+        padding-top: 0;
+      }
+
+      .hero-right {
+        margin-top: clamp(20px, 6vw, 44px);
+      }
+
+      .hero .hero-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px 28px;
+      }
+
+      .photo-frame {
+        width: min(100%, min(432px, 86vw));
+        transform: translateY(calc(var(--float-y, 0px) - 8px));
+      }
+
+      .hero-name {
+        font-size: clamp(28px, 9vw, 40px);
+        letter-spacing: -0.12em;
+      }
+
+      .hero-title {
+        font-size: 1.2em;
+      }
+
+      .divider {
+        display: none;
+      }
+
+      .section-header {
+        padding-top: 72px;
+        text-align: center;
+      }
+
+      .section-title {
+        text-align: center;
+      }
+
+      .project-inner {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .project-num,
+      .project-thumb {
+        grid-column: auto;
+      }
+
+      .project-num {
+        padding-top: 0;
+      }
+
+      .fun-grid {
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .nav-logo:hover .nav-logo__mark {
+        animation: none;
+        transform: none;
+      }
+
+      .custom-cursor__inner {
+        transition: none;
+      }
+
+      .custom-cursor__shape {
+        transition: none;
+      }
+
+      [data-reveal] {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="customCursor" class="custom-cursor" aria-hidden="true">
+    <div class="custom-cursor__inner">
+      <svg width="37" height="48" viewBox="0 0 37 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="custom-cursor__shape" d="M30.396 28.904C30.611 28.649 31.046 28.366 31.431 28.116C31.673 27.959 31.905 27.807 32.09 27.664C32.341 27.469 32.63 27.263 32.935 27.046C34.18 26.159 35.727 25.056 36.216 23.637C37.799 20.257 33.105 17.202 30.58 15.559L30.221 15.325C28.584 14.252 26.971 13.101 25.41 11.989C23.925 10.93 22.389 9.835 20.833 8.807C19.522 7.94 18.242 6.98 17.005 6.052C15.195 4.696 13.324 3.293 11.309 2.142C8.783 0.701 6.771 0 5.157 0H5.153L4.999 0.0240002C4.831 0.0780002 4.506 0.0930012 4.161 0.109001C3.195 0.154001 1.873 0.215 1.072 1.195C-0.414002 3.014 -2.93553e-06 5.826 0.246997 7.507C0.454997 8.917 0.506996 10.289 0.560996 11.741C0.588996 12.486 0.617999 13.232 0.666999 13.984C0.809999 16.119 1.177 18.262 1.531 20.334C1.707 21.363 1.883 22.39 2.032 23.417L2.344 25.524C2.654 27.59 2.974 29.727 3.206 31.833L3.285 32.577C3.519 34.835 3.763 37.171 5.098 39.107C6.283 40.826 7.813 41.74 9.523 41.752C11.707 41.734 14.051 40.345 15.938 37.921C16.922 39.031 18.063 39.972 19.171 40.885C19.809 41.41 20.468 41.954 21.08 42.517C21.624 43.017 22.093 43.597 22.589 44.21C23.188 44.952 23.808 45.719 24.572 46.331C25.28 46.898 26.199 47.185 27.235 47.185C27.976 47.185 28.777 47.038 29.603 46.742C32.214 45.808 34.416 43.674 34.841 41.669C35.174 40.09 34.274 38.484 33.479 37.067C33.264 36.683 33.057 36.315 32.889 35.968C32.153 34.45 31.201 32.441 30.364 30.356C30.246 30.063 30.146 29.846 30.068 29.679C30.014 29.562 29.949 29.416 29.932 29.465C29.955 29.417 30.074 29.279 30.188 29.146L30.396 28.904ZM24.845 28.518C24.692 30.252 25.916 32.246 26.997 34.005C27.357 34.59 27.696 35.143 27.933 35.609C28.434 36.595 28.752 37.578 29.09 38.618C29.212 38.992 29.334 39.369 29.467 39.753L29.552 39.996C29.904 40.995 29.904 40.995 28.97 41.826L28.772 42.004C28.078 42.63 28.049 42.654 27.431 42.404C26.638 42.085 25.945 41.201 25.274 40.348C24.933 39.915 24.612 39.506 24.276 39.167C23.648 38.386 22.924 37.71 22.224 37.057C21.418 36.306 20.658 35.596 20.027 34.738L19.838 34.479C18.885 33.17 17.804 31.686 15.669 32.19C13.994 32.585 12.557 33.981 11.167 35.331C10.619 35.863 10.095 36.373 9.582 36.793C9.464 36.235 9.423 35.548 9.383 34.877C9.342 34.2 9.304 33.561 9.191 33.004C8.95 31.826 8.823 30.687 8.688 29.48L8.578 28.509C8.395 26.955 7.995 25.438 7.607 23.971C7.254 22.635 6.889 21.252 6.698 19.865L6.507 18.503C5.856 13.85 5.183 9.044 5.461 4.415C7.806 5.035 10.037 6.74 12.023 8.258C12.375 8.527 12.72 8.791 13.059 9.044C15.545 10.899 18.448 13.047 21.443 15.063C23.166 16.223 24.798 17.578 26.378 18.888C27.397 19.734 28.451 20.608 29.524 21.428C30.286 22.009 31.074 22.61 31.074 22.891C31.075 23.198 30.189 23.879 29.898 24.103C29.516 24.397 28.96 24.699 28.373 25.019C26.787 25.88 24.991 26.856 24.845 28.518Z" />
+      </svg>
+    </div>
+  </div>
+  <nav id="nav">
+    <a href="index.html" class="nav-logo" aria-label="Sarah Edwards — home">
+      <span class="nav-logo__mark-wrap" aria-hidden="true">
+        <img src="favicon-sarah.svg" alt="" class="nav-logo__mark" width="28" height="28" decoding="async">
+      </span>
+      <span class="nav-logo__text">sarahedwards.com</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#fun">Extras</a></li>
+      <li><a href="mailto:hello@yourname.com">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h2 class="sr-only">Full-width physics waveform — peaks only in centre, flat at edges</h2>
+    <div id="upwrap" class="hero-canvas-wrap" aria-hidden="true"></div>
+    <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-intro page-in">
+      <h1 class="hero-name" id="heroName">
+        <span class="sr-only">Sarah Edwards</span>
+        <span class="hero-name__stage" aria-hidden="true"></span>
+      </h1>
+      <p class="hero-title">Multidisciplinary Designer</p>
+      <div class="hero-links">
+        <a href="mailto:sarahedoc@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          Email
+        </a>
+        <div class="divider"></div>
+        <a href="https://www.linkedin.com/in/sarah-edwards-874067361/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+      </div>
+      </div>
+    </div>
+    <div class="hero-right page-in">
+      <div class="photo-frame">
+        <img src="assets/sarah.png" alt="Sarah Edwards" decoding="async">
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <div id="work">
+    <div class="section-header page-in" data-reveal>
+      <h2 class="section-title" data-title-glitch id="caseStudiesHeading">
+        <span class="sr-only">Case Studies</span>
+        <span class="title-glitch__stage" aria-hidden="true"></span>
+      </h2>
+    </div>
+
+    <div class="projects-stack">
+
+      <div class="project-item" data-reveal>
+        <div class="project-inner">
+          <span class="project-num">01</span>
+          <div class="project-meta">
+            <h3 class="project-title-lg">Revolt and Rhythm</h3>
+            <p class="project-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            <a href="case-study-1.html" class="project-cta">
+              View Case Study
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+          <div class="project-thumb">
+            <img class="thumb-img" src="assets/revolt-rhythm/Edwards_Sarah_Final-08.webp" alt="" decoding="async">
+            <div class="thumb-noise" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-item" data-reveal style="--delay: 0.08s;">
+        <div class="project-inner">
+          <span class="project-num">02</span>
+          <div class="project-meta">
+            <h3 class="project-title-lg">Soldier In His Mind</h3>
+            <p class="project-desc">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.</p>
+            <a href="case-study-2.html" class="project-cta">
+              View Case Study
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+          <div class="project-thumb">
+            <img class="thumb-img" src="assets/soldier-in-his-mind/Edwards_Sarah_Project3-4.webp" alt="" decoding="async">
+            <div class="thumb-noise" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-item" data-reveal style="--delay: 0.16s;">
+        <div class="project-inner">
+          <span class="project-num">03</span>
+          <div class="project-meta">
+            <h3 class="project-title-lg">Fragments</h3>
+            <p class="project-desc">Sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque.</p>
+            <a href="case-study-3.html" class="project-cta">
+              View Case Study
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+          <div class="project-thumb">
+            <img class="thumb-img" src="assets/fragments/goodcopy-01.webp" alt="" decoding="async">
+            <div class="thumb-noise" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FUN PROJECTS -->
+  <section id="fun" class="fun-section">
+    <div class="section-header" data-reveal style="padding-left:0; padding-right:0; margin-bottom:0;">
+      <h2 class="section-title">Other <em>Things</em></h2>
+    </div>
+    <div class="fun-grid">
+      <div class="fun-item" data-reveal>
+        <div class="fun-thumb"><img src="assets/joy-division.png" alt="" decoding="async"></div>
+        <div class="fun-title">Fun Project One</div>
+      </div>
+      <div class="fun-item" data-reveal style="--delay: 0.06s;">
+        <div class="fun-thumb"><img src="assets/joy-division.png" alt="" decoding="async"></div>
+        <div class="fun-title">Fun Project Two</div>
+      </div>
+      <div class="fun-item" data-reveal style="--delay: 0.12s;">
+        <div class="fun-thumb"><img src="assets/joy-division.png" alt="" decoding="async"></div>
+        <div class="fun-title">Fun Project Three</div>
+      </div>
+      <div class="fun-item" data-reveal style="--delay: 0.18s;">
+        <div class="fun-thumb"><img src="assets/joy-division.png" alt="" decoding="async"></div>
+        <div class="fun-title">Fun Project Four</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="f-left">
+      <p class="f-cta">Let's work together.</p>
+      <div class="hero-links f-footer-links" aria-label="Contact">
+        <a href="mailto:sarahedoc@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          Email
+        </a>
+        <div class="divider"></div>
+        <a href="https://www.linkedin.com/in/sarah-edwards-874067361/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+    <span class="f-right">© 2026 Sarah Edwards</span></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <script>
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const mount = document.getElementById('upwrap');
+      if (!mount || typeof p5 === 'undefined') return;
+
+      new p5(function (p) {
+        const NUM = 80;
+        const COLS = 160;
+        let TOP = 8;
+        let SPACING = 24;
+        const STIFFNESS = 0.018;
+        const DAMPING = 0.88;
+        const TENSION = 0.2;
+        const PULL_STR = 0.22;
+        const ROW_FALL = [1.0, 0.6, 0.22];
+        const SPIKE_SIGMA = 0.102;
+        const SPIKE_POWER = 1.28;
+        const VERT_FADE_MIN = 0;
+        const BASE_STROKE = 0.55;
+
+        let spikeSigma = SPIKE_SIGMA;
+        let spikePower = SPIKE_POWER;
+        let strokeEdgeBand = 0.4;
+        let cursorEnvelopeSigma = 0.18;
+        let waveEnvPow = 0.68;
+        /** Vertical wave height scale (mobile keeps motion calmer). */
+        let ampScale = 1;
+        let juiceBoost = 1.05;
+        let pullStrScale = 1;
+
+        function waveEnvelope(x) {
+          const centreRaw = Math.exp(-Math.pow((x - 0.5) / spikeSigma, 2));
+          const waveEnv = Math.pow(Math.max(0, Math.sin(x * Math.PI)), waveEnvPow);
+          const env = Math.pow(centreRaw, spikePower) * waveEnv;
+          return { env, centreRaw };
+        }
+
+        let lines = [];
+        let mx = -9999;
+        let my = -9999;
+        let smoothMx = -9999;
+        let smoothMy = -9999;
+        let stiff = STIFFNESS;
+        let damp = DAMPING;
+        let tens = TENSION;
+        let pullC = PULL_STR;
+        let xgDiv = 2600;
+        let W;
+        let H;
+        let MX;
+
+        function initCanvas() {
+          const heroEl = document.querySelector('.hero');
+          MX = 0;
+          W = Math.round(
+            document.documentElement.clientWidth || window.innerWidth || p.windowWidth
+          );
+          if (W < 320) W = 320;
+
+          const narrowWave = W <= 640;
+          stiff = STIFFNESS;
+          damp = DAMPING;
+          tens = TENSION;
+          pullC = PULL_STR;
+          xgDiv = 2600;
+          if (narrowWave) {
+            spikeSigma = 0.175;
+            spikePower = 1.06;
+            strokeEdgeBand = 0.2;
+            cursorEnvelopeSigma = 0.32;
+            waveEnvPow = 0.44;
+            ampScale = 0.46;
+            juiceBoost = 0.42;
+            pullStrScale = 0.68;
+          } else {
+            spikeSigma = SPIKE_SIGMA;
+            spikePower = SPIKE_POWER;
+            strokeEdgeBand = 0.4;
+            cursorEnvelopeSigma = 0.2;
+            waveEnvPow = 0.68;
+            ampScale = 1;
+            juiceBoost = 1.05;
+            pullStrScale = 1;
+            stiff = 0.0115;
+            damp = 0.91;
+            tens = 0.158;
+            pullC = 0.14;
+            xgDiv = 5600;
+          }
+
+          const padY = 12;
+          TOP = padY;
+          let heroH = heroEl ? Math.round(heroEl.getBoundingClientRect().height) : 0;
+          const vh = Math.round(window.innerHeight || document.documentElement.clientHeight || 600);
+          H = Math.max(heroH, vh, TOP + NUM * 10 + padY);
+          SPACING = NUM > 1 ? Math.max(8, (H - TOP - padY) / (NUM - 1)) : 14;
+        }
+
+        function buildLines() {
+          const waveAmpPx = 88 * ampScale;
+          lines = [];
+          for (let i = 0; i < NUM; i++) {
+            const norm = i / (NUM - 1);
+            const d = Math.abs(norm - 0.42);
+            const falloff = Math.pow(Math.max(0, 1 - d / 0.48), 1.6);
+            const seed = p.random(1000);
+            const speed = 0.48 + p.noise(i * 0.37) * 0.65;
+            const rest = [];
+            const pos = [];
+            const vel = [];
+
+            for (let col = 0; col < COLS; col++) {
+              const x = col / (COLS - 1);
+              const { env, centreRaw } = waveEnvelope(x);
+
+              const bx1 = 0.44 + p.noise(seed * 0.31) * 0.06;
+              const bx2 = 0.52 + p.noise(seed * 0.71) * 0.05;
+              let burst = 0;
+              if (Math.abs(x - bx1) < 0.08) burst += (1 - Math.abs(x - bx1) / 0.08) * 0.5;
+              if (Math.abs(x - bx2) < 0.06) burst += (1 - Math.abs(x - bx2) / 0.06) * 0.3;
+
+              const n1 = p.noise(seed + x * 3.2) * 2 - 1;
+              const n2 = p.noise(seed * 1.7 + x * 6.5) * 2 - 1;
+              const n3 = p.noise(seed * 3.1 + x * 13.0) * 2 - 1;
+              const n4 = p.noise(seed * 4.9 + x * 24.0) * 2 - 1;
+              const n3w = 0.07 + centreRaw * 0.52;
+              const n4w = centreRaw * centreRaw * 0.34;
+              const burstW = 0.36 + centreRaw * 0.38;
+              const juice = 1 + Math.pow(centreRaw, 1.15) * juiceBoost;
+              const wave =
+                (n1 * 0.34 + n2 * 0.17 + n3 * n3w + n4 * n4w + burst * burstW) *
+                env *
+                juice;
+              const ry = TOP + i * SPACING - wave * falloff * waveAmpPx;
+
+              rest.push(ry);
+              pos.push(ry);
+              vel.push(0);
+            }
+            lines.push({ seed, speed, rest, pos, vel, baseAmp: falloff * waveAmpPx, falloff });
+          }
+        }
+
+        p.setup = function () {
+          initCanvas();
+          const cv = p.createCanvas(W, H);
+          cv.parent(mount);
+          buildLines();
+
+          cv.elt.addEventListener('mousemove', (e) => {
+            const r = cv.elt.getBoundingClientRect();
+            mx = e.clientX - r.left;
+            my = e.clientY - r.top;
+          });
+          cv.elt.addEventListener('mouseleave', () => {
+            mx = -9999;
+            my = -9999;
+          });
+          cv.elt.addEventListener(
+            'touchmove',
+            (e) => {
+              if (!e.touches || !e.touches[0]) return;
+              const r = cv.elt.getBoundingClientRect();
+              mx = e.touches[0].clientX - r.left;
+              my = e.touches[0].clientY - r.top;
+            },
+            { passive: true }
+          );
+          cv.elt.addEventListener('touchend', () => {
+            mx = -9999;
+            my = -9999;
+          });
+
+          requestAnimationFrame(() => {
+            initCanvas();
+            p.resizeCanvas(W, H);
+            buildLines();
+          });
+
+          p.loop();
+        };
+
+        p.windowResized = function () {
+          initCanvas();
+          p.resizeCanvas(W, H);
+          buildLines();
+        };
+
+        /** Muted cream lines; left/right 40% faint; centre capped below full alpha */
+        function strokeAlphaAt(xNorm) {
+          const edgeMin = 5;
+          const peak = 118;
+          const edgeBand = strokeEdgeBand;
+          const smoothstep = (t) => t * t * (3 - 2 * t);
+          let blend;
+          if (xNorm < edgeBand) {
+            blend = smoothstep(xNorm / edgeBand);
+          } else if (xNorm > 1 - edgeBand) {
+            blend = smoothstep((1 - xNorm) / edgeBand);
+          } else {
+            blend = 1;
+          }
+          return edgeMin + blend * (peak - edgeMin);
+        }
+
+        p.draw = function () {
+          const t = p.frameCount * 0.013;
+          p.background(13, 13, 13);
+          const drawW = W - MX * 2;
+
+          let mxUse = mx;
+          let myUse = my;
+          if (W > 640) {
+            if (mx > -999) {
+              if (smoothMx < -999) {
+                smoothMx = mx;
+                smoothMy = my;
+              } else {
+                smoothMx += (mx - smoothMx) * 0.22;
+                smoothMy += (my - smoothMy) * 0.22;
+              }
+              mxUse = smoothMx;
+              myUse = smoothMy;
+            } else {
+              smoothMx = -9999;
+              smoothMy = -9999;
+            }
+          }
+
+          const hovIdx = Math.round((myUse - TOP) / SPACING);
+
+          for (let i = 0; i < NUM; i++) {
+            const ln = lines[i];
+            const vertFade =
+              VERT_FADE_MIN +
+              (1 - VERT_FADE_MIN) *
+                ((NUM - 1 - i) / Math.max(1, NUM - 1));
+            const rowY = TOP + i * SPACING;
+            const s = ln.seed;
+            const sp = ln.speed;
+            const rowDist = Math.abs(i - hovIdx);
+            const rowInfl = rowDist <= 2 && mxUse > -999 ? ROW_FALL[rowDist] : 0;
+
+            for (let col = 0; col < COLS; col++) {
+              const x = col / (COLS - 1);
+              const { env, centreRaw } = waveEnvelope(x);
+
+              const bx1 = 0.44 + p.noise(s * 0.31) * 0.06;
+              const bx2 = 0.52 + p.noise(s * 0.71) * 0.05;
+              let burst = 0;
+              if (Math.abs(x - bx1) < 0.08) burst += (1 - Math.abs(x - bx1) / 0.08) * 0.5;
+              if (Math.abs(x - bx2) < 0.06) burst += (1 - Math.abs(x - bx2) / 0.06) * 0.3;
+
+              const n1 = p.noise(s + x * 3.2 + t * sp * 0.6) * 2 - 1;
+              const n2 = p.noise(s * 1.7 + x * 6.5 - t * sp * 0.4) * 2 - 1;
+              const t3 = t * sp * (0.95 + centreRaw * 1.65);
+              const n3 = p.noise(s * 3.1 + x * 13.0 + t3) * 2 - 1;
+              const n4 = p.noise(s * 4.9 + x * 24.0 + t * sp * 1.35) * 2 - 1;
+              const n3w = 0.07 + centreRaw * 0.52;
+              const n4w = centreRaw * centreRaw * 0.34;
+              const burstW = 0.36 + centreRaw * 0.38;
+              const juice = 1 + Math.pow(centreRaw, 1.15) * juiceBoost;
+              const wave =
+                (n1 * 0.34 + n2 * 0.17 + n3 * n3w + n4 * n4w + burst * burstW) *
+                env *
+                juice;
+              ln.rest[col] = rowY - wave * ln.baseAmp;
+            }
+
+            for (let col = 0; col < COLS; col++) {
+              const cx = MX + (col / (COLS - 1)) * drawW;
+              const restF = (ln.rest[col] - ln.pos[col]) * stiff;
+              const left = col > 0 ? ln.pos[col - 1] : ln.pos[col];
+              const right = col < COLS - 1 ? ln.pos[col + 1] : ln.pos[col];
+              const tensionF = ((left + right) * 0.5 - ln.pos[col]) * tens;
+
+              let cursorF = 0;
+              if (rowInfl > 0) {
+                const xDist = cx - mxUse;
+                const x = col / (COLS - 1);
+                const centreEnv = Math.exp(-Math.pow((x - 0.5) / cursorEnvelopeSigma, 2));
+                const xG = Math.exp(-(xDist * xDist) / xgDiv);
+                cursorF =
+                  (myUse - ln.pos[col]) *
+                  rowInfl *
+                  xG *
+                  centreEnv *
+                  pullC *
+                  pullStrScale;
+              }
+
+              ln.vel[col] = ln.vel[col] * damp + restF + tensionF + cursorF;
+              ln.pos[col] += ln.vel[col];
+            }
+
+            p.strokeWeight(BASE_STROKE);
+            p.noFill();
+            for (let col = 0; col < COLS - 1; col++) {
+              const xa = col / (COLS - 1);
+              const xb = (col + 1) / (COLS - 1);
+              let alpha =
+                (strokeAlphaAt(xa) + strokeAlphaAt(xb)) * 0.5 * vertFade;
+              p.stroke(198, 190, 184, alpha);
+              const cx1 = MX + xa * drawW;
+              const cx2 = MX + xb * drawW;
+              p.line(cx1, ln.pos[col], cx2, ln.pos[col + 1]);
+            }
+          }
+        };
+      }, mount);
+    })();
+  </script>
+  <script>
+    (function () {
+      const GLITCH_POOL =
+        'ABCDEFGHJKLMNPQRSTUVWXYZ023456789░▒▓█╱╲│▀▄▪▫∷<>{}';
+
+      function populateGlitchStage(stage, rows, opts) {
+        if (!stage || !rows || !rows.length) return;
+        const stagger = opts && opts.stagger != null ? opts.stagger : 52;
+        const baseScramble = opts && opts.baseScramble != null ? opts.baseScramble : 240;
+        let index = 0;
+        rows.forEach((row) => {
+          const rowEl = document.createElement(row.accent ? 'em' : 'span');
+          rowEl.className = row.accent
+            ? 'hero-name__row hero-name__row--accent'
+            : 'hero-name__row';
+          if (row.accent) rowEl.style.fontStyle = 'normal';
+
+          [...row.text].forEach((ch) => {
+            const glyph = document.createElement('span');
+            glyph.className = 'hero-name__glyph';
+            glyph.textContent = GLITCH_POOL[Math.floor(Math.random() * GLITCH_POOL.length)];
+            glyph.classList.add('is-scrambling');
+            rowEl.appendChild(glyph);
+
+            const i = index++;
+            const scrambleMs = baseScramble + Math.random() * 160;
+            window.setTimeout(() => {
+              let elapsed = 0;
+              const tick = 32;
+              const id = window.setInterval(() => {
+                elapsed += tick;
+                if (elapsed >= scrambleMs) {
+                  window.clearInterval(id);
+                  glyph.textContent = ch;
+                  glyph.classList.remove('is-scrambling');
+                  glyph.classList.add('hero-name__glyph--settled');
+                  return;
+                }
+                glyph.textContent = GLITCH_POOL[Math.floor(Math.random() * GLITCH_POOL.length)];
+              }, tick);
+            }, i * stagger);
+          });
+
+          stage.appendChild(rowEl);
+        });
+      }
+
+      (function initHeroNameGlitch() {
+        const stage = document.querySelector('#heroName .hero-name__stage');
+        if (!stage) return;
+
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
+          stage.innerHTML =
+            '<span class="hero-name__row">Sarah</span><em class="hero-name__row hero-name__row--accent">Edwards.</em>';
+          return;
+        }
+
+        populateGlitchStage(
+          stage,
+          [
+            { text: 'Sarah', accent: false },
+            { text: 'Edwards.', accent: true }
+          ],
+          { stagger: 52, baseScramble: 240 }
+        );
+      })();
+
+      (function initCaseStudiesTitleGlitch() {
+        const heading = document.querySelector('#caseStudiesHeading[data-title-glitch]');
+        const stage = heading && heading.querySelector('.title-glitch__stage');
+        if (!heading || !stage) return;
+
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
+          stage.innerHTML =
+            '<span class="hero-name__row">Case </span><em class="hero-name__row hero-name__row--accent">Studies</em>';
+          return;
+        }
+
+        const target = heading.closest('.section-header') || heading;
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting || stage.dataset.glitchStarted === '1') return;
+              stage.dataset.glitchStarted = '1';
+              stage.textContent = '';
+              populateGlitchStage(
+                stage,
+                [
+                  { text: 'Case ', accent: false },
+                  { text: 'Studies', accent: true }
+                ],
+                { stagger: 48, baseScramble: 220 }
+              );
+              io.disconnect();
+            });
+          },
+          { threshold: 0.22, rootMargin: '0px 0px -6% 0px' }
+        );
+        io.observe(target);
+      })();
+    })();
+
+    const nav = document.getElementById('nav');
+    const photo = document.querySelector('.photo-frame');
+
+    function updateScrollState() {
+      const scrollTop = window.scrollY;
+
+      nav.classList.toggle('scrolled', scrollTop > 40);
+
+      if (photo) {
+        photo.style.setProperty('--float-y', `${Math.min(scrollTop * 0.04, 28)}px`);
+      }
+    }
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.16,
+      rootMargin: '0px 0px -8% 0px'
+    });
+
+    document.querySelectorAll('[data-reveal]').forEach((element) => {
+      revealObserver.observe(element);
+    });
+
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    window.addEventListener('resize', updateScrollState);
+  </script>
+  <script>
+    (function initCustomCursor() {
+      const el = document.getElementById('customCursor');
+      if (!el) return;
+      const mq = window.matchMedia('(pointer: fine)');
+      if (!mq.matches) return;
+
+      document.documentElement.classList.add('has-custom-cursor');
+
+      let x = 0;
+      let y = 0;
+      let raf = null;
+      function flush() {
+        el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+        raf = null;
+      }
+      function onMove(e) {
+        x = e.clientX;
+        y = e.clientY;
+        if (raf == null) raf = requestAnimationFrame(flush);
+      }
+
+      document.addEventListener('pointermove', onMove, { passive: true });
+      document.addEventListener('pointerdown', () => el.classList.add('is-pressed'));
+      document.addEventListener('pointerup', () => el.classList.remove('is-pressed'));
+      document.addEventListener('pointercancel', () => el.classList.remove('is-pressed'));
+      window.addEventListener('blur', () => el.classList.remove('is-pressed'));
+
+      mq.addEventListener('change', () => {
+        document.documentElement.classList.toggle('has-custom-cursor', mq.matches);
+      });
+    })();
+  </script>
+</body>
+</html>
